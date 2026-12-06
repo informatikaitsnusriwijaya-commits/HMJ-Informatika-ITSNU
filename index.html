@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMJ Informatika | ITSNU Sriwijaya — Portal Media & Himpunan</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Lora untuk nuansa Media + Tech -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ocean-darkest: #04172B;
+      --ocean-dark: #07284B;
+      --ocean-primary: #0B3C6D;
+      --ocean-mid: #135492;
+      --ocean-accent: #0284C7;
+      --ocean-soft: #E0F2FE;
+      --white: #FFFFFF;
+      --bg-page: #F4F7FA;
+      --border-color: #E2E8F0;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --shadow-sm: 0 2px 8px rgba(7, 40, 75, 0.06);
+      --shadow-md: 0 10px 25px rgba(7, 40, 75, 0.12);
+      --shadow-lg: 0 20px 40px rgba(4, 23, 43, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= TOP BAR INFO HIMPUNAN ================= */
+    .top-strip {
+      background: var(--ocean-darkest);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      padding: 7px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-strip span strong {
+      color: #38BDF8;
+      font-weight: 600;
+    }
+
+    .top-strip-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .top-strip-links a:hover {
+      color: var(--white);
+    }
+
+    /* ================= NAVBAR UTAMA ================= */
+    .navbar {
+      background: var(--white);
+      border-bottom: 2px solid var(--ocean-dark);
+      padding: 0 5%;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Logo Kiri */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ocean-dark), var(--ocean-mid));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 10px rgba(11, 60, 109, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ocean-dark);
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ocean-accent);
+      letter-spacing: 0.3px;
+    }
+
+    /* Menu Tengah */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-menu a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--ocean-primary);
+    }
+
+    .nav-menu a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -27px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--ocean-primary);
+    }
+
+    /* ================= SPACE UJUNG KANAN ATAS ================= */
+    .nav-right-space {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* Tombol Auth (Login / Sign Up) */
+    .btn-auth {
+      background: var(--white);
+      color: var(--ocean-dark);
+      border: 1.5px solid var(--ocean-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-auth:hover {
+      background: var(--ocean-soft);
+    }
+
+    /* Tombol Khusus Kategori Nulis di Ujung Kanan Atas */
+    .write-space-wrapper {
+      position: relative;
+    }
+
+    .btn-write-space {
+      background: linear-gradient(135deg, var(--ocean-dark), var(--ocean-primary));
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(7, 40, 75, 0.22);
+      transition: all 0.2s;
+    }
+
+    .btn-write-space:hover {
+      background: linear-gradient(135deg, var(--ocean-primary), var(--ocean-mid));
+      transform: translateY(-1px);
+    }
+
+    .btn-write-space .chevron {
+      font-size: 0.7rem;
+      transition: transform 0.25s ease;
+    }
+
+    .write-space-wrapper.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Menu 7 Kategori Nulis */
+    .category-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 280px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      display: none;
+      z-index: 1100;
+      animation: fadeDown 0.2s ease;
+    }
+
+    .write-space-wrapper.open .category-dropdown {
+      display: block;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-header {
+      padding: 6px 10px 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    .dropdown-header span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ocean-accent);
+    }
+
+    .dropdown-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cat-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-item:hover {
+      background: var(--ocean-dark);
+      color: var(--white);
+    }
+
+    .cat-item small {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: var(--ocean-soft);
+      color: var(--ocean-dark);
+      font-weight: 700;
+    }
+
+    .cat-item:hover small {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    .dropdown-footer-btn {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .btn-compose-now {
+      width: 100%;
+      padding: 9px;
+      border-radius: 7px;
+      border: none;
+      background: var(--ocean-soft);
+      color: var(--ocean-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-compose-now:hover {
+      background: var(--ocean-accent);
+      color: var(--white);
+    }
+
+    /* ================= TICKER PENGUMUMAN HMJ ================= */
+    .hmj-ticker {
+      background: var(--ocean-dark);
+      color: var(--white);
+      padding: 10px 5%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
+
+    .ticker-badge {
+      background: var(--ocean-accent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .ticker-text {
+      color: #E2E8F0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1240px;
+      margin: 28px auto;
+      padding: 0 5%;
+    }
+
+    /* ================= HERO SECTION: MEDIA + HIMPUNAN ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    /* Kartu Headline Utama (Gaya Web Media) */
+    .headline-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .headline-banner {
+      height: 270px;
+      background: linear-gradient(135deg, var(--ocean-darkest) 0%, var(--ocean-primary) 60%, var(--ocean-accent) 100%);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pola dekoratif subtle */
+    .headline-banner::before {
+      content: '</>';
+      position: absolute;
+      right: 24px;
+      bottom: -15px;
+      font-size: 7.5rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .badge-rubrik {
+      display: inline-block;
+      background: var(--white);
+      color: var(--ocean-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      width: fit-content;
+    }
+
+    .headline-banner h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      max-width: 92%;
+    }
+
+    .headline-body {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .headline-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .author-tag {
+      font-weight: 700;
+      color: var(--ocean-primary);
+    }
+
+    /* Sidebar Kanan Hero: Profil & Info Himpunan */
+    .himpunan-panel {
+      background: var(--ocean-dark);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--ocean-accent);
+    }
+
+    .panel-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #38BDF8;
+      margin-bottom: 6px;
+    }
+
+    .himpunan-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .himpunan-panel p {
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      margin-bottom: 18px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 8px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .stat-box span {
+      font-size: 0.72rem;
+      color: #94A3B8;
+    }
+
+    .agenda-box {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .agenda-box h4 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ocean-dark);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .agenda-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .agenda-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .agenda-date {
+      background: var(--ocean-soft);
+      color: var(--ocean-dark);
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      text-align: center;
+      min-width: 54px;
+    }
+
+    /* ================= SECTION RUBRIK MEDIA & LITERASI ================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span.bar {
+      width: 6px;
+      height: 26px;
+      background: var(--ocean-dark);
+      border-radius: 4px;
+    }
+
+    .section-title h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ocean-dark);
+    }
+
+    /* Filter Pills Kategori */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--ocean-primary);
+      color: var(--ocean-primary);
+    }
+
+    .pill.active {
+      background: var(--ocean-dark);
+      color: var(--white);
+      border-color: var(--ocean-dark);
+    }
+
+    /* Grid Artikel / Tulisan */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .post-card {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .post-top-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--ocean-dark), var(--ocean-accent));
+    }
+
+    .post-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ocean-accent);
+      background: var(--ocean-soft);
+      padding: 3px 10px;
+      border-radius: 5px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .post-content h4 {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .post-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .post-footer {
+      padding: 12px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .post-footer strong {
+      color: var(--ocean-dark);
+    }
+
+    /* ================= SECTION STRUKTUR & DIVISI HIMPUNAN ================= */
+    .org-section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 40px;
+    }
+
+    .divisi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .divisi-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg-page);
+      border-left: 4px solid var(--ocean-dark);
+      transition: 0.2s;
+    }
+
+    .divisi-card:hover {
+      background: var(--ocean-soft);
+      border-left-color: var(--ocean-accent);
+    }
+
+    .divisi-card h5 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ocean-dark);
+      margin-bottom: 6px;
+    }
+
+    .divisi-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--ocean-darkest);
+      color: #CBD5E1;
+      padding: 40px 5% 24px;
+      border-top: 4px solid var(--ocean-accent);
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand h4 {
+      color: var(--white);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: #94A3B8;
+      max-width: 380px;
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .footer-col ul a:hover {
+      color: #38BDF8;
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #64748B;
+    }
+
+    /* ================= MODAL LOGIN & SIGN UP ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 23, 43, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--ocean-darkest), var(--ocean-primary));
+      color: var(--white);
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      font-size: 0.8rem;
+      color: #BAE6FD;
+      margin-top: 3px;
+    }
+
+    .close-modal {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--white);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 22px 24px 26px;
+    }
+
+    /* Switch Tabs Login / Sign Up */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 8px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--ocean-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Pilihan Role: Editor, BPH, Kominfo Staff */
+    .role-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ocean-dark);
+      margin-bottom: 8px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-option input {
+      display: none;
+    }
+
+    .role-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+
+    .role-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+    }
+
+    .role-card span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .role-option input:checked + .role-card {
+      border-color: var(--ocean-primary);
+      background: var(--ocean-soft);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
+    }
+
+    .role-option input:checked + .role-card strong {
+      color: var(--ocean-dark);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--ocean-primary);
+    }
+
+    .btn-submit-auth {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--ocean-dark), var(--ocean-primary));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-submit-auth:hover {
+      opacity: 0.94;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-menu {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR IDENTITAS KAMPUS -->
+  <div class="top-strip">
+    <span>Portal Resmi <strong>HMJ Informatika</strong> — Institut Teknologi dan Sains Nahdlatul Ulama Sriwijaya</span>
+    <div class="top-strip-links">
+      <a href="#rubrik">Redaksi Media</a>
+      <a href="#divisi">Struktur Kabinet</a>
+      <a href="#kontak">Sekretariat</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR UTAMA -->
+  <header class="navbar">
+    <!-- Kiri: Identitas Himpunan -->
+    <a href="#" class="brand">
+      <div class="brand-logo">HMJ</div>
+      <div class="brand-text">
+        <h1>HMJ INFORMATIKA</h1>
+        <p>ITSNU SRIWIJAYA</p>
+      </div>
+    </a>
+
+    <!-- Tengah: Navigasi Utama -->
+    <nav class="nav-menu">
+      <a href="#" class="active">Dashboard</a>
+      <a href="#rubrik">Portal Media</a>
+      <a href="#divisi">Profil & Divisi</a>
+      <a href="#agenda">Program Kerja</a>
+    </nav>
+
+    <!-- Ujung Kanan Atas: Login/Sign Up + Space Kategori Nulis -->
+    <div class="nav-right-space">
+      <!-- Tombol Auth -->
+      <button class="btn-auth" id="authTriggerBtn" onclick="openAuthModal()">
+        <span>👤</span>
+        <span id="authBtnLabel">Masuk / Daftar</span>
+      </button>
+
+      <!-- Space Ujung Kanan Atas: Kategori Nulis -->
+      <div class="write-space-wrapper" id="writeSpaceWrapper">
+        <button class="btn-write-space" onclick="toggleCategoryDropdown()">
+          <span>✍️ Kategori Nulis</span>
+          <span class="chevron">▼</span>
+        </button>
+
+        <!-- Dropdown 7 Kategori Nulis -->
+        <div class="category-dropdown">
+          <div class="dropdown-header">
+            <span>Rubrik & Kanal Tulisan</span>
+            <p>Pilih kategori bacaan atau mulai menulis</p>
+          </div>
+          <div class="cat-list">
+            <div class="cat-item" onclick="selectCategoryFromTop('Release')">
+              <span>📰 Release</span>
+              <small>Berita HMJ</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Artikel')">
+              <span>💻 Artikel</span>
+              <small>Teknologi</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Opini')">
+              <span>💬 Opini</span>
+              <small>Gagasan</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Feature')">
+              <span>🔍 Feature</span>
+              <small>Liputan</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Cerpen')">
+              <span>📖 Cerpen</span>
+              <small>Fiksi</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Puisi')">
+              <span>✒️ Puisi</span>
+              <small>Sastra</small>
+            </div>
+            <div class="cat-item" onclick="selectCategoryFromTop('Tips & Trik')">
+              <span>⚡ Tips & Trik</span>
+              <small>Tutorial</small>
+            </div>
+          </div>
+          <div class="dropdown-footer-btn">
+            <button class="btn-compose-now" onclick="openComposeModal()">
+              + Tulis Naskah Baru Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER INFO HIMPUNAN -->
+  <div class="hmj-ticker">
+    <span class="ticker-badge">Info HMJ</span>
+    <div class="ticker-text">
+      Selamat datang di Dashboard Resmi HMJ Informatika ITSNU Sriwijaya — Ruang kolaborasi informasi himpunan, kajian teknologi, dan literasi kreatif mahasiswa Informatika.
+    </div>
+  </div>
+
+  <!-- KONTEN DASHBOARD UTAMA -->
+  <main class="container">
+
+    <!-- HERO SECTION: HEADLINE MEDIA (KIRI) + PANEL HIMPUNAN (KANAN) -->
+    <section class="hero-grid">
+      <!-- Headline Utama -->
+      <article class="headline-card">
+        <div class="headline-banner">
+          <span class="badge-rubrik">Release Utama</span>
+          <h2>HMJ Informatika ITSNU Sriwijaya Hadirkan Dashboard Media Digital dan Pusat Informasi Mahasiswa</h2>
+        </div>
+        <div class="headline-body">
+          <p>
+            Sebagai wujud transformasi komunikasi dan keterbukaan informasi organisasi, Departemen Kominfo HMJ Informatika ITSNU Sriwijaya meluncurkan platform terpadu yang menggabungkan sistem publikasi kegiatan himpunan dengan rubrik literasi mahasiswa.
+          </p>
+          <div class="article-meta">
+            <span>Ditulis oleh <span class="author-tag">Departemen Kominfo</span> • Palembang</span>
+            <span>6 Desember 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel Ringkasan Himpunan -->
+      <aside class="himpunan-panel" id="agenda">
+        <div>
+          <div class="panel-tag">Profil Organisasi</div>
+          <h3>Himpunan Mahasiswa Jurusan Informatika</h3>
+          <p>
+            Wadah aspirasi, pengembangan keilmuan teknologi informasi, dan kreasi mahasiswa Program Studi Informatika ITSNU Sriwijaya.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong>5</strong>
+              <span>Divisi Aktif</span>
+            </div>
+            <div class="stat-box">
+              <strong>12+</strong>
+              <span>Proker Utama</span>
+            </div>
+            <div class="stat-box">
+              <strong>7</strong>
+              <span>Kanal Media</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agenda-box">
+          <h4>
+            <span>Agenda Terdekat</span>
+            <span style="color: var(--ocean-accent); font-size: 0.72rem;">2026</span>
+          </h4>
+          <div class="agenda-item">
+            <div class="agenda-date">12 DES</div>
+            <div>
+              <strong>Rapat Kerja & Sinkronisasi Kominfo</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">Kampus ITSNU Sriwijaya</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-date">19 DES</div>
+            <div>
+              <strong>Workshop Dasar Web & Git</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">Lab Komputer Informatika</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PORTAL MEDIA & RUBRIK TULISAN -->
+    <section id="rubrik">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="bar"></span>
+          <h3>Portal Media & Rubrik Mahasiswa</h3>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" onclick="filterPosts('Semua', this)">Semua</button>
+          <button class="pill" onclick="filterPosts('Release', this)">Release</button>
+          <button class="pill" onclick="filterPosts('Artikel', this)">Artikel</button>
+          <button class="pill" onclick="filterPosts('Opini', this)">Opini</button>
+          <button class="pill" onclick="filterPosts('Feature', this)">Feature</button>
+          <button class="pill" onclick="filterPosts('Cerpen', this)">Cerpen</button>
+          <button class="pill" onclick="filterPosts('Puisi', this)">Puisi</button>
+          <button class="pill" onclick="filterPosts('Tips & Trik', this)">Tips & Trik</button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Artikel -->
+      <div class="media-grid" id="mediaGrid">
+        <!-- Diisi otomatis oleh JavaScript agar interaktif saat kategori diklik / naskah baru ditambah -->
+      </div>
+    </section>
+
+    <!-- PROFIL DIVISI HIMPUNAN -->
+    <section class="org-section" id="divisi">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div class="section-title">
+          <span class="bar"></span>
+          <h3>Struktur & Departemen HMJ Informatika</h3>
+        </div>
+        <span style="font-size: 0.82rem; font-weight: 700; color: var(--ocean-accent);">ITSNU Sriwijaya</span>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Sinergi pengurus dalam menjalankan roda organisasi, pengembangan akademik, serta publikasi kreatif.
+      </p>
+
+      <div class="divisi-grid">
+        <div class="divisi-card">
+          <h5>Badan Pengurus Harian (BPH)</h5>
+          <p>Ketua Himpunan, Wakil Ketua, Sekretaris, dan Bendahara yang mengoordinasikan kebijakan strategis HMJ.</p>
+        </div>
+        <div class="divisi-card">
+          <h5>Komunikasi & Informasi (Kominfo)</h5>
+          <p>Mengelola branding digital, media sosial, portal berita HMJ, desain grafis, dan dokumentasi kegiatan.</p>
+        </div>
+        <div class="divisi-card">
+          <h5>Pendidikan & Penalaran</h5>
+          <p>Menyelenggarakan pelatihan pemrograman, kajian algoritma, workshop teknologi, dan riset mahasiswa.</p>
+        </div>
+        <div class="divisi-card">
+          <h5>Hubungan Masyarakat & Kaderisasi</h5>
+          <p>Menjalin relasi eksternal antar-kampus, alumni, serta membina solidaritas mahasiswa baru Informatika.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>HMJ Informatika ITSNU Sriwijaya</h4>
+        <p>
+          Himpunan Mahasiswa Jurusan Informatika — Institut Teknologi dan Sains Nahdlatul Ulama Sriwijaya, Palembang, Sumatera Selatan.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Kategori Nulis</h5>
+        <ul>
+          <li><a href="#rubrik" onclick="selectCategoryFromTop('Release')">Release Kegiatan</a></li>
+          <li><a href="#rubrik" onclick="selectCategoryFromTop('Artikel')">Artikel & Opini</a></li>
+          <li><a href="#rubrik" onclick="selectCategoryFromTop('Feature')">Feature & Cerpen</a></li>
+          <li><a href="#rubrik" onclick="selectCategoryFromTop('Tips & Trik')">Puisi & Tips Trik</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Akses Pengurus</h5>
+        <ul>
+          <li><a href="#" onclick="openAuthModal('Editor')">Login Editor</a></li>
+          <li><a href="#" onclick="openAuthModal('BPH')">Login BPH</a></li>
+          <li><a href="#" onclick="openAuthModal('Kominfo Staff')">Login Kominfo Staff</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HMJ Informatika ITSNU Sriwijaya. All rights reserved.</span>
+      <span>Dikembangkan oleh Divisi Kominfo</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL LOGIN & SIGN UP ================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Masuk Portal Pengurus</h3>
+          <p>Akses khusus Editor, BPH, dan Kominfo Staff HMJ</p>
+        </div>
+        <button class="close-modal" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab Switcher Login / Sign Up -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">Login</button>
+          <button class="auth-tab" id="tabSignup" onclick="switchAuthMode('signup')">Sign Up</button>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <!-- Pilihan Role -->
+          <label class="role-label">Pilih Jabatan / Hak Akses:</label>
+          <div class="role-selector">
+            <label class="role-option">
+              <input type="radio" name="userRole" value="Editor" checked />
+              <div class="role-card">
+                <strong>Editor</strong>
+                <span>Kurasi Naskah</span>
+              </div>
+            </label>
+
+            <label class="role-option">
+              <input type="radio" name="userRole" value="BPH" />
+              <div class="role-card">
+                <strong>BPH</strong>
+                <span>Pengurus Inti</span>
+              </div>
+            </label>
+
+            <label class="role-option">
+              <input type="radio" name="userRole" value="Kominfo Staff" />
+              <div class="role-card">
+                <strong>Kominfo Staff</strong>
+                <span>Media & Konten</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Field Nama (Muncul saat Sign Up) -->
+          <div class="form-group" id="nameFieldGroup" style="display: none;">
+            <label for="fullName">Nama Lengkap & NIM</label>
+            <input type="text" id="fullName" placeholder="Contoh: Annisa Shalsabilla (2026xxxx)" />
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">Email Mahasiswa / Pengurus</label>
+            <input type="email" id="emailInput" required placeholder="nama@student.itsnu-sriwijaya.ac.id" />
+          </div>
+
+          <div class="form-group">
+            <label for="passwordInput">Kata Sandi</label>
+            <input type="password" id="passwordInput" required placeholder="Masukkan kata sandi" />
+          </div>
+
+          <button type="submit" class="btn-submit-auth" id="submitAuthBtn">
+            Masuk Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TULIS ARTIKEL BARU ================= -->
+  <div class="modal-overlay" id="composeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Publikasi Tulisan Baru</h3>
+          <p>Terbitkan langsung ke Dashboard Portal Media HMJ</p>
+        </div>
+        <button class="close-modal" onclick="closeComposeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form onsubmit="handleNewPost(event)">
+          <div class="form-group">
+            <label for="postCategory">Kategori Nulis</label>
+            <select id="postCategory" required>
+              <option value="Release">Release</option>
+              <option value="Artikel">Artikel</option>
+              <option value="Opini">Opini</option>
+              <option value="Feature">Feature</option>
+              <option value="Cerpen">Cerpen</option>
+              <option value="Puisi">Puisi</option>
+              <option value="Tips & Trik">Tips & Trik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="postTitle">Judul Tulisan</label>
+            <input type="text" id="postTitle" required placeholder="Tulis judul yang menarik..." />
+          </div>
+
+          <div class="form-group">
+            <label for="postSummary">Ringkasan / Isi Singkat</label>
+            <textarea id="postSummary" rows="4" required placeholder="Tuliskan ringkasan berita, opini, atau karya sastra Anda..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-auth">
+            Terbitkan ke Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+  <script>
+    // Data awal 7 kategori untuk tampilan Portal Media & Himpunan
+    const initialPosts = [
+      {
+        category: "Release",
+        title: "Pelantikan Pengurus HMJ Informatika ITSNU Sriwijaya Periode 2026/2027",
+        summary: "Pengurus baru resmi dilantik dengan komitmen memperkuat literasi digital, riset perangkat lunak, dan kolaborasi antar-mahasiswa.",
+        author: "BPH & Kominfo",
+        date: "5 Des 2026"
+      },
+      {
+        category: "Artikel",
+        title: "Mengenal Arsitektur Web Modern untuk Mahasiswa Semester Awal Informatika",
+        summary: "Memahami bagaimana HTML semantik, CSS Grid, dan JavaScript bekerja membangun antarmuka web yang cepat dan responsif.",
+        author: "Editor Tech",
+        date: "4 Des 2026"
+      },
+      {
+        category: "Opini",
+        title: "Peran Mahasiswa Informatika Daerah dalam Mendorong Digitalisasi UMKM Lokal",
+        summary: "Inovasi teknologi tidak selalu harus dimulai dari kota besar; solusi sederhana justru paling berdampak bagi masyarakat sekitar.",
+        author: "Mahasiswa Informatika",
+        date: "3 Des 2026"
+      },
+      {
+        category: "Feature",
+        title: "Di Balik Layar Tim Kominfo: Merancang Identitas Visual Himpunan dari Nol",
+        summary: "Kisah kolaborasi mahasiswa semester satu merumuskan pedoman desain, manajemen media sosial, dan publikasi organisasi.",
+        author: "Kominfo Staff",
+        date: "2 Des 2026"
+      },
+      {
+        category: "Cerpen",
+        title: "Titik Koma di Tengah Malam Palembang",
+        summary: "Sebuah cerita pendek tentang secangkir kopi, layar Visual Studio Code yang menyala, dan bug yang akhirnya terpecahkan menjelang subuh.",
+        author: "Ruang Sastra IT",
+        date: "1 Des 2026"
+      },
+      {
+        category: "Puisi",
+        title: "Algoritma Rindu dan Baris Kode",
+        summary: "Di antara logika biner nol dan satu, ada harap yang selalu di-compile dalam doa di tepian Sungai Musi.",
+        author: "Kominfo Staff",
+        date: "30 Nov 2026"
+      },
+      {
+        category: "Tips & Trik",
+        title: "5 Shortcut Visual Studio Code yang Wajib Dikuasai Anak Informatika",
+        summary: "Percepat proses ngoding tugas Algoritma Pemrograman dan Web Development dengan kombinasi tombol praktis ini.",
+        author: "Editor",
+        date: "28 Nov 2026"
+      }
+    ];
+
+    let posts = JSON.parse(localStorage.getItem('hmj_posts')) || initialPosts;
+    let currentUser = JSON.parse(localStorage.getItem('hmj_user')) || null;
+    let authMode = 'login';
+
+    // Render Kartu Artikel
+    function renderPosts(filter = 'Semua') {
+      const grid = document.getElementById('mediaGrid');
+      grid.innerHTML = '';
+
+      const filtered = filter === 'Semua'
+        ? posts
+        : posts.filter(p => p.category.toLowerCase() === filter.toLowerCase());
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 30px;">Belum ada tulisan pada kategori <strong>${filter}</strong>.</p>`;
+        return;
+      }
+
+      filtered.forEach(post => {
+        const card = document.createElement('article');
+        card.className = 'post-card';
+        card.innerHTML = `
+          <div>
+            <div class="post-top-accent"></div>
+            <div class="post-content">
+              <span class="post-cat">${post.category}</span>
+              <h4>${post.title}</h4>
+              <p>${post.summary}</p>
+            </div>
+          </div>
+          <div class="post-footer">
+            <span>Oleh <strong>${post.author}</strong></span>
+            <span>${post.date}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter lewat tombol pills
+    function filterPosts(category, btnElement) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      renderPosts(category);
+    }
+
+    // Toggle Dropdown Space Ujung Kanan Atas
+    function toggleCategoryDropdown() {
+      document.getElementById('writeSpaceWrapper').classList.toggle('open');
+    }
+
+    // Klik kategori dari space ujung kanan atas
+    function selectCategoryFromTop(category) {
+      document.getElementById('writeSpaceWrapper').classList.remove('open');
+
+      // Aktifkan pill yang sesuai
+      const pills = document.querySelectorAll('.pill');
+      pills.forEach(p => {
+        p.classList.remove('active');
+        if (p.textContent.trim().toLowerCase() === category.toLowerCase()) {
+          p.classList.add('active');
+        }
+      });
+
+      renderPosts(category);
+      document.getElementById('rubrik').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tutup dropdown jika klik di luar
+    document.addEventListener('click', function(e) {
+      const wrapper = document.getElementById('writeSpaceWrapper');
+      if (!wrapper.contains(e.target)) {
+        wrapper.classList.remove('open');
+      }
+    });
+
+    // ================= LOGIKA MODAL LOGIN & SIGN UP =================
+    function openAuthModal(preselectRole = null) {
+      if (currentUser) {
+        const confirmLogout = confirm(`Anda sedang login sebagai ${currentUser.name} (${currentUser.role}). Ingin keluar (Logout)?`);
+        if (confirmLogout) {
+          currentUser = null;
+          localStorage.removeItem('hmj_user');
+          updateAuthUI();
+        }
+        return;
+      }
+
+      if (preselectRole) {
+        const radio = document.querySelector(`input[name="userRole"][value="${preselectRole}"]`);
+        if (radio) radio.checked = true;
+      }
+      document.getElementById('authModal').classList.add('active');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const tabLogin = document.getElementById('tabLogin');
+      const tabSignup = document.getElementById('tabSignup');
+      const nameGroup = document.getElementById('nameFieldGroup');
+      const modalTitle = document.getElementById('modalTitle');
+      const submitBtn = document.getElementById('submitAuthBtn');
+
+      if (mode === 'signup') {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        nameGroup.style.display = 'block';
+        document.getElementById('fullName').required = true;
+        modalTitle.textContent = 'Daftar Akun Pengurus';
+        submitBtn.textContent = 'Daftar & Masuk';
+      } else {
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        nameGroup.style.display = 'none';
+        document.getElementById('fullName').required = false;
+        modalTitle.textContent = 'Masuk Portal Pengurus';
+        submitBtn.textContent = 'Masuk Sekarang';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="userRole"]:checked').value;
+      const email = document.getElementById('emailInput').value;
+      const fullNameInput = document.getElementById('fullName').value.trim();
+
+      const displayName = authMode === 'signup' && fullNameInput
+        ? fullNameInput
+        : email.split('@')[0];
+
+      currentUser = {
+        name: displayName,
+        email: email,
+        role: role
+      };
+
+      localStorage.setItem('hmj_user', JSON.stringify(currentUser));
+      updateAuthUI();
+      closeAuthModal();
+      alert(`Berhasil masuk sebagai ${currentUser.role} (${currentUser.name})!`);
+    }
+
+    function updateAuthUI() {
+      const label = document.getElementById('authBtnLabel');
+      if (currentUser) {
+        label.textContent = `${currentUser.name} • ${currentUser.role}`;
+      } else {
+        label.textContent = 'Masuk / Daftar';
+      }
+    }
+
+    // ================= LOGIKA TULIS NASKAH BARU =================
+    function openComposeModal() {
+      document.getElementById('writeSpaceWrapper').classList.remove('open');
+      if (!currentUser) {
+        alert('Silakan Login atau Sign Up terlebih dahulu sebagai Editor, BPH, atau Kominfo Staff untuk menerbitkan tulisan.');
+        openAuthModal();
+        return;
+      }
+      document.getElementById('composeModal').classList.add('active');
+    }
+
+    function closeComposeModal() {
+      document.getElementById('composeModal').classList.remove('active');
+    }
+
+    function handleNewPost(e) {
+      e.preventDefault();
+      const category = document.getElementById('postCategory').value;
+      const title = document.getElementById('postTitle').value;
+      const summary = document.getElementById('postSummary').value;
+
+      const today = new Date();
+      const dateStr = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      const newPost = {
+        category,
+        title,
+        summary,
+        author: `${currentUser.name} (${currentUser.role})`,
+        date: dateStr
+      };
+
+      posts.unshift(newPost);
+      localStorage.setItem('hmj_posts', JSON.stringify(posts));
+
+      e.target.reset();
+      closeComposeModal();
+      filterPosts('Semua', document.querySelector('.pill'));
+      document.getElementById('rubrik').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Inisialisasi saat halaman dimuat
+    updateAuthUI();
+    renderPosts('Semua');
+  </script>
+</body>
+</html>
